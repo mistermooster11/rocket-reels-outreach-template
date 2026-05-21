@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outreach Template Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #c8f04d;
+    --accent2: #f04d4d;
+    --accent3: #4dc8f0;
+    --text: #f0ede6;
+    --text-muted: #888;
+    --text-dim: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 24px;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    margin-bottom: 64px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .header-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* USAGE GUIDE */
+  .usage-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 64px;
+  }
+
+  .usage-item {
+    background: var(--surface);
+    padding: 20px 24px;
+  }
+
+  .usage-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .usage-value {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .usage-value strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* FILTERS */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d0d0d;
+  }
+
+  /* TEMPLATE CARDS */
+  .templates {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .template-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .template-card:hover {
+    border-color: #3a3a3a;
+  }
+
+  .card-header {
+    padding: 20px 28px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card-header:hover .toggle-icon {
+    color: var(--accent);
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .tag-pain { background: rgba(240,77,77,0.12); color: var(--accent2); border: 1px solid rgba(240,77,77,0.2); }
+  .tag-trigger { background: rgba(200,240,77,0.10); color: var(--accent); border: 1px solid rgba(200,240,77,0.2); }
+  .tag-channel { background: rgba(77,200,240,0.10); color: var(--accent3); border: 1px solid rgba(77,200,240,0.2); }
+
+  .toggle-icon {
+    font-size: 20px;
+    color: var(--text-dim);
+    transition: transform 0.2s, color 0.15s;
+    line-height: 1;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .toggle-icon.open {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    padding: 28px;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .card-body.open {
+    display: flex;
+  }
+
+  /* PAIN POINT CALLOUT */
+  .pain-callout {
+    background: rgba(240,77,77,0.07);
+    border: 1px solid rgba(240,77,77,0.15);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .pain-icon {
+    font-size: 14px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .pain-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .pain-text strong {
+    color: #f08080;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* WHEN TO USE */
+  .when-to-use {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .when-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .when-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* MESSAGE BOX */
+  .message-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .message-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .message-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .message-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #ccc;
+    white-space: pre-wrap;
+    position: relative;
+  }
+
+  .message-box .swap {
+    color: var(--accent);
+    background: rgba(200,240,77,0.08);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  .message-box .observation {
+    color: var(--accent3);
+    background: rgba(77,200,240,0.08);
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* COPY BUTTON */
+  .copy-btn {
+    align-self: flex-end;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .copy-btn.copied {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(200,240,77,0.05);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PERSONALIZATION GUIDE */
+  .swap-guide {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .swap-guide-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+
+  .swap-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+
+  .swap-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(200,240,77,0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .swap-key.obs {
+    color: var(--accent3);
+    background: rgba(77,200,240,0.08);
+  }
+
+  .swap-desc {
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-size: 13px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-stat {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .footer-stat strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .usage-bar { grid-template-columns: 1fr; }
+    .card-header { padding: 16px 20px; }
+    .card-body { padding: 20px; }
+    .message-box { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Cold Outreach Library</div>
+    <h1>Street Interview<br><em>Pitch Templates</em></h1>
+    <p class="header-desc">8 angles. Each one hits a different pain point CPG brands are living with but haven't named yet. Pick the template that matches what you see in their ad library. Swap the highlighted fields. Send.</p>
+  </div>
+
+  <!-- USAGE GUIDE -->
+  <div class="usage-bar">
+    <div class="usage-item">
+      <div class="usage-label">Step 1 — Prospect</div>
+      <div class="usage-value">Glance at their <strong>ad library</strong>. Note the dominant format: polished, UGC, influencer, AI-ish, or all static.</div>
+    </div>
+    <div class="usage-item">
+      <div class="usage-label">Step 2 — Select</div>
+      <div class="usage-value">Pick the template whose <strong>trigger</strong> matches what you see. Each one targets a distinct pain point.</div>
+    </div>
+    <div class="usage-item">
+      <div class="usage-label">Step 3 — Send</div>
+      <div class="usage-value">Swap <span style="color:var(--accent);font-family:'DM Mono',monospace;font-size:12px">yellow</span> fields + the <span style="color:var(--accent3);font-family:'DM Mono',monospace;font-size:12px">blue</span> observation. Drop your video link. Send.</div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <span class="filter-label">Filter by:</span>
+    <button class="filter-btn active" onclick="filterCards('all', this)">All (8)</button>
+    <button class="filter-btn" onclick="filterCards('polished', this)">Polished Ads</button>
+    <button class="filter-btn" onclick="filterCards('ugc', this)">UGC Heavy</button>
+    <button class="filter-btn" onclick="filterCards('influencer', this)">Influencer</button>
+    <button class="filter-btn" onclick="filterCards('static', this)">Static/Image</button>
+    <button class="filter-btn" onclick="filterCards('ai', this)">AI Content</button>
+    <button class="filter-btn" onclick="filterCards('mixed', this)">Mixed/Unclear</button>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div class="templates" id="templates">
+
+    <!-- TEMPLATE 1 -->
+    <div class="template-card" data-tags="polished mixed">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">01 / 08</div>
+          <div class="card-title">The Middle Funnel Gap</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: awareness ≠ consideration</span>
+            <span class="tag tag-trigger">Trigger: polished or mixed ads</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> Their ads look great but aren't converting the way they should. They assume it's a targeting issue or budget issue — they don't realize they're missing the middle of the funnel entirely. Awareness alone doesn't create buyers. Consideration does.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad library is polished and brand-forward but you don't see anything that feels like a real person discovering or reacting to the product. Lots of lifestyle shots, product close-ups, clean graphics.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg1">hey <span class="swap">[brand name]</span> 👋
+
+looked through your ads — the creative looks clean. but i noticed <span class="observation">[e.g. it's mostly lifestyle shots and product visuals — nothing that shows a real person actually reacting to it]</span>.
+
+most <span class="swap">[product category, e.g. "snack brands"]</span> kill it at awareness but lose people in the middle — before they're ready to buy but after they've seen the product.
+
+we produce street interview content — real people, real reactions, no scripts. it's the only format we've found that actually moves people from "oh interesting" to "ok i need that."
+
+here's a quick example of what we mean: <span class="swap">[your video link]</span>
+
+worth a convo? happy to jump on a call or just reply here if you want more context 🤙</div>
+          <button class="copy-btn" onclick="copyMessage('msg1', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key">[product category]</span><span class="swap-desc">e.g. "snack brands", "supplement brands", "beverage brands"</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">1 specific thing you noticed in their ad library — what's missing (no human reactions, no real testimonials, no street-level content)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 2 -->
+    <div class="template-card" data-tags="ugc mixed">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">02 / 08</div>
+          <div class="card-title">The UGC Saturation Problem</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: UGC no longer stands out</span>
+            <span class="tag tag-trigger">Trigger: heavy UGC ad library</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> They went all-in on UGC because it was working — and now it's not working as well. They think they need better UGC. They don't realize the whole format is saturated and audiences are now numb to the "person talking to camera" format.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad library is dominated by classic UGC: creators talking to camera, unboxings, testimonial-style videos. All feel similar in structure. The format is right but the concept diversity is gone.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg2">hey <span class="swap">[brand name]</span> —
+
+noticed you're running a lot of UGC-style content. smart move — except <span class="observation">[e.g. it's all the same structure: creator, talking to camera, product in hand]</span>.
+
+the problem isn't the content. it's that every <span class="swap">[product category]</span> brand on the internet is doing the exact same thing. audiences have learned to scroll past it.
+
+we do something different — street interviews. not a creator talking at a camera, but a host stopping real people and capturing live reactions. same authenticity, completely different format. way harder to ignore.
+
+here's one: <span class="swap">[your video link]</span>
+
+if you're already spending on UGC, this is worth a test. reply here or book a quick call — up to you 🙌</div>
+          <button class="copy-btn" onclick="copyMessage('msg2', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key">[product category]</span><span class="swap-desc">e.g. "CPG", "wellness", "beverage"</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Describe the sameness you see in their UGC — format, structure, same vibe repeated</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 3 -->
+    <div class="template-card" data-tags="influencer">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">03 / 08</div>
+          <div class="card-title">The Influencer Dependency Trap</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: tied to one person's audience</span>
+            <span class="tag tag-trigger">Trigger: influencer-heavy content</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> Their content is performing to the influencer's audience, not discovering new audiences. The trust is borrowed, not earned. And when one influencer relationship ends, so does that channel. They're renting attention, not building it.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad library features recognizable faces, semi-polished creator content, or you can tell the content is built around specific influencer partnerships rather than the brand itself.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg3">hey <span class="swap">[brand name]</span> 👋
+
+love the brand. noticed <span class="observation">[e.g. a lot of your content is built around specific creators/influencers]</span> — which works, until it doesn't.
+
+the thing with influencer content is you're borrowing someone else's trust. street interview content builds your own — because the social proof comes from random real people, not a paid creator. audiences feel that difference.
+
+also — one street interview shoot gives you way more concept variety than a single influencer post. algorithms love that.
+
+here's what we mean: <span class="swap">[your video link]</span>
+
+worth a chat? happy to book a call or just reply here 🤙</div>
+          <button class="copy-btn" onclick="copyMessage('msg3', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Note what you see — e.g. "a lot of your ads feature the same 2-3 creators" or "content feels like it lives on the influencer's page more than yours"</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 4 -->
+    <div class="template-card" data-tags="static polished">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">04 / 08</div>
+          <div class="card-title">The Static Ad Ceiling</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: static ads can't build consideration</span>
+            <span class="tag tag-trigger">Trigger: mostly image/static ads</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> Static ads are great for retargeting warm audiences but terrible at introducing a product to cold ones. For consumable CPG brands especially, you need someone to almost taste or smell it — a static image can't do that. They're capping their own growth.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad library is dominated by product photography, graphic ads, carousels — minimal video content. Or the video content they have is short clips without much storytelling.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg4">hey <span class="swap">[brand name]</span> —
+
+checked out your ad library. <span class="observation">[e.g. looks like most of your spend is going into static/image ads]</span> — which makes sense for retargeting, but for cold audiences?
+
+hard to sell a <span class="swap">[product type, e.g. "hot sauce" / "protein bar" / "sparkling water"]</span> with a still image. people need to almost feel it before they buy it.
+
+that's exactly what street interview content does — a real person experiences your product on camera, live reaction, no script. by the end of the video the viewer has basically tried it themselves.
+
+here's an example: <span class="swap">[your video link]</span>
+
+happy to chat about it — book a call or drop me a reply 🙌</div>
+          <button class="copy-btn" onclick="copyMessage('msg4', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key">[product type]</span><span class="swap-desc">Specific product — the more sensory, the better (food, drink, scent, texture)</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">What you see dominating their library — static, carousels, product-only shots</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 5 -->
+    <div class="template-card" data-tags="ai mixed">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">05 / 08</div>
+          <div class="card-title">The AI Trust Penalty</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: AI content eroding brand trust</span>
+            <span class="tag tag-trigger">Trigger: AI-generated or synthetic-feeling ads</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> They're using AI-generated content because it's cheap and fast — but it's quietly costing them. 31% of consumers say AI ads make them trust a brand <em>less</em>. They don't know they're paying for content that's actively working against them.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their content looks synthetic — AI voiceovers, AI visuals, AI avatars, or just a vibe that feels generated rather than captured. Or their content lacks any real human presence whatsoever.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg5">hey <span class="swap">[brand name]</span> 👋
+
+noticed <span class="observation">[e.g. some of your recent ads have that AI-generated feel to them]</span> — totally get why, it's fast and cheap.
+
+but there's a stat worth knowing: 31% of consumers say AI content makes them trust a brand *less*. for a <span class="swap">[product category]</span> brand where trust is literally what sells — that's a quiet killer.
+
+the counter-move is content that's undeniably human. street interviews — real people, real reactions, impossible to fake. audiences feel the difference immediately.
+
+here's what that looks like: <span class="swap">[your video link]</span>
+
+worth exploring. book a call or just reply here if you're curious 🤙</div>
+          <button class="copy-btn" onclick="copyMessage('msg5', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key">[product category]</span><span class="swap-desc">e.g. "food brand", "supplement brand", "wellness brand"</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Describe what triggered this — AI avatars, synthetic voiceover, generated visuals, no real humans anywhere</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 6 -->
+    <div class="template-card" data-tags="mixed polished ugc">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">06 / 08</div>
+          <div class="card-title">The Algorithm Diversity Problem</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: creative repetition killing reach</span>
+            <span class="tag tag-trigger">Trigger: repetitive ad concepts</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> They're running variations of the same concept over and over, thinking volume equals reach. But Meta and TikTok now actively suppress repetitive creative. Their best ad has an expiry date — and they keep extending it past the point it works.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad library shows the same creative concept repeated many times — slight variations of the same hook, same setting, same structure. High volume but low concept diversity.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg6">hey <span class="swap">[brand name]</span> —
+
+looked through your ads. you're clearly producing a lot — but <span class="observation">[e.g. most of it is variations on the same concept / hook structure]</span>.
+
+here's the thing: Meta and TikTok's algorithms actively suppress repetitive creative. 100 versions of your best ad won't get you the reach that 10 genuinely different concepts will.
+
+street interview content naturally solves this — every person reacts differently, every shoot produces multiple distinct angles. you get real concept diversity without having to invent it.
+
+example here: <span class="swap">[your video link]</span>
+
+happy to jump on a call or just chat here 🙌</div>
+          <button class="copy-btn" onclick="copyMessage('msg6', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Describe the repetition — same hook format, same setting, same structure repeated across many ads</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 7 -->
+    <div class="template-card" data-tags="mixed polished">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">07 / 08</div>
+          <div class="card-title">The New Product Launch Problem</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: nobody knows the product exists yet</span>
+            <span class="tag tag-trigger">Trigger: new brand or recent launch</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> New or recently launched brands need to do two things at once — create awareness AND establish credibility. Most launch content is brand-controlled and polished, which builds awareness but zero trust. Street interviews do both in a single video.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">The brand looks relatively new, recently launched a product, or has a thin ad library suggesting they're still figuring out their creative strategy. Low ad volume, recent founding, or a new SKU push.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg7">hey <span class="swap">[brand name]</span> 👋
+
+love what you're building. <span class="observation">[e.g. looks like you're still early in figuring out your paid creative strategy]</span> — which is actually the best time for what i'm about to say.
+
+for new brands, the hardest thing to buy is trust. polished ads create awareness but not credibility. the shortcut? let real strangers react to your product on camera. 
+
+one street interview video can take someone from never hearing of you to genuinely wanting to try it — all in 60 seconds. it's the fastest way to manufacture social proof before you've built it organically.
+
+here's what it looks like for a brand similar to yours: <span class="swap">[your video link]</span>
+
+worth a conversation — book a call or just reply here 🤙</div>
+          <button class="copy-btn" onclick="copyMessage('msg7', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Note what signals they're new/early — thin ad library, recent founding, new SKU, or unsettled creative strategy</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE 8 -->
+    <div class="template-card" data-tags="mixed ugc polished">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-meta">
+          <div class="card-number">08 / 08</div>
+          <div class="card-title">The Scroll-Stop Problem</div>
+          <div class="card-tags">
+            <span class="tag tag-pain">Pain: content isn't stopping the scroll</span>
+            <span class="tag tag-trigger">Trigger: low-energy or forgettable hooks</span>
+          </div>
+        </div>
+        <div class="toggle-icon">+</div>
+      </div>
+      <div class="card-body">
+        <div class="pain-callout">
+          <div class="pain-icon">⚡</div>
+          <div class="pain-text"><strong>The hidden pain:</strong> Their creative is technically fine but it's not grabbing anyone. No energy. No surprise. Nothing unexpected in the first 2 seconds. In a feed of 1000 things competing for attention, "fine" is invisible. They're paying for impressions nobody's actually watching.</div>
+        </div>
+        <div class="when-to-use">
+          <div class="when-label">Use when →</div>
+          <div class="when-desc">Their ad creative is inoffensive but forgettable — flat hooks, slow openings, or a brand-first approach that buries the interesting thing. Ads that would scroll right past you if you weren't looking for them.</div>
+        </div>
+        <div class="message-section">
+          <div class="message-label">Message</div>
+          <div class="message-box" id="msg8">hey <span class="swap">[brand name]</span> —
+
+genuine question: when was the last time one of your ads made someone stop mid-scroll?
+
+looked at your library and <span class="observation">[e.g. the content is solid but the hooks are pretty slow to get going — nothing that creates that "wait, what is this" moment]</span>.
+
+we produce street interview content specifically engineered to stop the scroll — a host approaching real people on the street creates instant curiosity. viewers don't know what's coming, so they watch.
+
+clients running this format see hook rates 50%+ higher than their other video content.
+
+here's a quick example: <span class="swap">[your video link]</span>
+
+happy to chat — book a call or just reply here 🙌</div>
+          <button class="copy-btn" onclick="copyMessage('msg8', this)">
+            <span>⌘</span> Copy Message
+          </button>
+        </div>
+        <div class="divider"></div>
+        <div class="swap-guide">
+          <div class="swap-guide-title">Personalization Fields</div>
+          <div class="swap-row"><span class="swap-key">[brand name]</span><span class="swap-desc">Their handle or brand name</span></div>
+          <div class="swap-row"><span class="swap-key obs">[observation]</span><span class="swap-desc">Describe what's flat — slow openers, brand logo first, no energy in first 2 seconds, predictable structure</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end templates -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">© 2026 · Street Interview Outreach Library · CPG Edition v1</div>
+    <div class="footer-stat"><strong>8</strong> angles · <strong>2</strong> CTAs · <strong>1</strong> format that converts</div>
+  </div>
+
+</div><!-- end wrapper -->
+
+<script>
+  function toggleCard(header) {
+    const body = header.nextElementSibling;
+    const icon = header.querySelector('.toggle-icon');
+    const isOpen = body.classList.contains('open');
+    
+    // Close all
+    document.querySelectorAll('.card-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.toggle-icon').forEach(i => i.classList.remove('open'));
+    
+    if (!isOpen) {
+      body.classList.add('open');
+      icon.classList.add('open');
+    }
+  }
+
+  function copyMessage(id, btn) {
+    const box = document.getElementById(id);
+    const text = box.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = '<span>✓</span> Copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '<span>⌘</span> Copy Message';
+      }, 2000);
+    });
+  }
+
+  function filterCards(tag, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    document.querySelectorAll('.template-card').forEach(card => {
+      if (tag === 'all') {
+        card.style.display = '';
+      } else {
+        const tags = card.dataset.tags || '';
+        card.style.display = tags.includes(tag) ? '' : 'none';
+      }
+    });
+
+    // Close all open cards on filter
+    document.querySelectorAll('.card-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.toggle-icon').forEach(i => i.classList.remove('open'));
+  }
+</script>
+</body>
+</html>
